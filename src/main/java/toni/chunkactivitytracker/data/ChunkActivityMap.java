@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.storage.LevelResource;
 import toni.chunkactivitytracker.ChunkActivityTracker;
+import toni.chunkactivitytracker.foundation.config.AllConfigs;
 
 #if mc >= 211
 import net.minecraft.network.codec.StreamCodec;
@@ -124,7 +125,9 @@ public class ChunkActivityMap implements Serializable {
         }
 
         long endTime = System.currentTimeMillis();
-        ChunkActivityTracker.LOGGER.info("Saving data for " + chunks.size() + " chunks for dimension '" + dimension + "' took " + (endTime - startTime) + " milliseconds");
+        if (AllConfigs.server().verboseLogging.get()) {
+            ChunkActivityTracker.LOGGER.info("Saving data for " + chunks.size() + " chunks for dimension '" + dimension + "' took " + (endTime - startTime) + " milliseconds");
+        }
     }
 
     public static ChunkActivityMap load(ResourceKey<Level> dimension) {
@@ -152,7 +155,9 @@ public class ChunkActivityMap implements Serializable {
                 map.dimension = dimPath;
 
                 long endTime = System.currentTimeMillis();
-                ChunkActivityTracker.LOGGER.info("Loading data for " + map.chunks.size() + " chunks for filePath '" + filePath + "' took " + (endTime - startTime) + " milliseconds");
+                if (AllConfigs.server().verboseLogging.get()) {
+                    ChunkActivityTracker.LOGGER.info("Loading data for " + map.chunks.size() + " chunks for filePath '" + filePath + "' took " + (endTime - startTime) + " milliseconds");
+                }
 
                 return map;
             } finally {
