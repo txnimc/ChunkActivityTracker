@@ -1,0 +1,9 @@
+# A player's seconds in a chunk are counted and written to the world's chunk_activity_info folder.
+
+cmd gamemode creative @a
+cmd tp @a 0.5 -60 0.5 -90 0
+wait 100
+java mod_loaded
+java tracked_time
+java save_roundtrip
+logged director_ran /\[playtest\] finished/

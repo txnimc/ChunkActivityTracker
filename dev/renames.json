@@ -1,0 +1,3 @@
+[
+  {"from": ".identifier()", "to": ".location()", "when": "<26.1"}
+]
