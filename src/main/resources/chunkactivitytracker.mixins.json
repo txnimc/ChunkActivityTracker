@@ -3,15 +3,9 @@
   "minVersion": "0.8",
   "package": "toni.chunkactivitytracker.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": [
-    "MinecraftServerMixin",
-    "ServerPlayerGameModeMixin"
-  ],
-  "client": [
-    "client.MinecraftMixin"
-  ],
-  "server": [
-  ],
+  "mixins": [],
+  "client": [],
+  "server": [],
   "injectors": {
     "defaultRequire": 1
   }

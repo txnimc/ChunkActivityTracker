@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 import toni.chunkactivitytracker.data.ChunkActivityMap;
 import toni.chunkactivitytracker.foundation.config.AllConfigs;
 import toni.chunkactivitytracker.platform.Platform;
-import toni.chunkactivitytracker.playtest.PlaytestBoot;
 
 import java.nio.file.Path;
 
@@ -38,7 +37,6 @@ public final class ChunkActivityTracker {
     public static void init(Platform platform) {
         Platform.set(platform);
         AllConfigs.register();
-        PlaytestBoot.init();
         LOG.info("{} loaded on {}", NAME, platform.loader());
     }
 
