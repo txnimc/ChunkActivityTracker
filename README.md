@@ -43,4 +43,4 @@ Only the server needs it (in single player: your game).
 
 ## License
 
-[Toni's MMC License](LICENSE.md)
+[ol1v3's MMC License](LICENSE.md)
