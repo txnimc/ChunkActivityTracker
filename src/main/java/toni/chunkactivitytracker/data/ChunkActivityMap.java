@@ -46,11 +46,7 @@ public class ChunkActivityMap implements Serializable {
     }
 
     public static long key(ChunkPos pos) {
-        //? if >=26.1 {
-        return pos.pack();
-        //?} else {
-        /*return pos.toLong();
-        *///?}
+        return pos.toLong();
     }
 
     public static void clear() {
