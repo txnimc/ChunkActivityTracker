@@ -1,4 +1,7 @@
 [
+  {"from": "buf.readLongArray()", "to": "buf.readLongArray(null)", "when": "<1.17"},
+  {"regex": "\\b(player|entity|level)\\.level\\(\\)", "to": "$1.level", "when": "<1.20"},
+  {"regex": "\\bplayer\\.chunkPosition\\(\\)", "to": "new ChunkPos(player.blockPosition())", "when": "<1.17"},
   {"from": ".identifier()", "to": ".location()", "when": "<26.1"},
   {"from": "org.slf4j.LoggerFactory", "to": "org.apache.logging.log4j.LogManager", "when": "<1.17"},
   {"from": "org.slf4j.Logger", "to": "org.apache.logging.log4j.Logger", "when": "<1.17"},

@@ -17,7 +17,11 @@ public abstract class MinecraftServerMixin {
         ChunkActivityTracker.onServerTick((MinecraftServer) (Object) this);
     }
 
+    //? if >=1.17 {
     @Inject(method = "saveEverything", at = @At("TAIL"))
+    //?} else {
+    /*@Inject(method = "saveAllChunks", at = @At("TAIL"))
+    *///?}
     private void chunkactivitytracker$onSave(boolean suppressLogs, boolean flush, boolean force, CallbackInfoReturnable<Boolean> cir) {
         ChunkActivityTracker.onServerSaved((MinecraftServer) (Object) this);
     }

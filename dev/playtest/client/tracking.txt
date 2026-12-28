@@ -6,4 +6,12 @@ wait 100
 java mod_loaded
 java tracked_time
 java save_roundtrip
+cmd item replace entity @a weapon.mainhand with minecraft:stone
+look 0 60
+wait 5
+press use
+wait 10
+java blocks_placed
+java game_save
+java heightmap_roundtrip
 logged director_ran /\[playtest\] finished/
