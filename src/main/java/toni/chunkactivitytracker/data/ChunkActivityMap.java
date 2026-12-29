@@ -109,7 +109,8 @@ public class ChunkActivityMap implements Serializable {
             long key = buf.readLong();
             entries.put(key, ChunkActivityInfo.decode(buf));
         }
-        return new ChunkActivityMap(entries, buf.readUtf());
+        // with the length: a real 1.16.5 server doesn't have readUtf()
+        return new ChunkActivityMap(entries, buf.readUtf(32767));
     }
 
     private static void encode(ByteBuf buffer, ChunkActivityMap map) {

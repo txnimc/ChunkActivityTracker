@@ -48,8 +48,17 @@ public class ChunkActivityInfo implements Serializable {
         Map<UUID, Integer> blocks = new HashMap<>();
         for (int i = 0; i < count; i++) blocks.put(buf.readUUID(), buf.readInt());
 
-        long[] height = buf.readBoolean() ? buf.readLongArray() : null;
+        long[] height = buf.readBoolean() ? readLongs(buf) : null;
         return new ChunkActivityInfo(time, blocks, height);
+    }
+
+    /** What writeLongArray wrote. A real 1.16.5 server doesn't have readLongArray. */
+    private static long[] readLongs(FriendlyByteBuf buf) {
+        int count = buf.readVarInt();
+        if (count < 0 || count > buf.readableBytes() / 8) throw new IllegalArgumentException("heightmap of " + count + " longs");
+        long[] longs = new long[count];
+        for (int i = 0; i < count; i++) longs[i] = buf.readLong();
+        return longs;
     }
 
     static void encode(ByteBuf buffer, ChunkActivityInfo info) {
